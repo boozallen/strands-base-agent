@@ -28,8 +28,18 @@ def _load_environment_config() -> None:
         load_dotenv(env_file)
 
 
+_logger = logging.getLogger(__name__)
+_AWS_SDK_LOGGERS = ("botocore", "boto3", "urllib3", "s3transfer")
+
+
+def _keep_aws_sdk_loggers_from_logging_credentials(log_level: str) -> None:
+    level = max(logging.INFO, getattr(logging, log_level, logging.INFO))
+    for name in _AWS_SDK_LOGGERS:
+        logging.getLogger(name).setLevel(level)
+
+
 def _initialize_logging() -> None:
-    log_level = os.getenv("LOG_LEVEL", "DEBUG").upper()
+    log_level = os.getenv("LOG_LEVEL", "INFO").upper()
 
     # ISO 8601:
     logging.Formatter.converter = gmtime
@@ -38,6 +48,7 @@ def _initialize_logging() -> None:
         format="%(asctime)s.%(msecs)03dZ %(threadName)-11s %(levelname)-5s %(name)s %(message)s",
         datefmt="%Y-%m-%dT%H:%M:%S",
     )
+    _keep_aws_sdk_loggers_from_logging_credentials(log_level)
 
 
 def boot_system() -> None:
@@ -67,7 +78,7 @@ def setup_signal_handlers() -> asyncio.Event:
 
     def signal_handler(signum: int, frame: FrameType | None) -> None:
         """Handle shutdown signals by setting the shutdown event."""
-        logging.info("Received signal %s, initiating graceful shutdown", signum)
+        _logger.info("Received signal %s, initiating graceful shutdown", signum)
         if _shutdown_event:
             _shutdown_event.set()
         if signum in original_handlers and original_handlers[signum]:
@@ -77,7 +88,7 @@ def setup_signal_handlers() -> asyncio.Event:
     original_handlers[signal.SIGTERM] = signal.signal(signal.SIGTERM, signal_handler)
     original_handlers[signal.SIGINT] = signal.signal(signal.SIGINT, signal_handler)
 
-    logging.info("Signal handlers registered for graceful shutdown")
+    _logger.info("Signal handlers registered for graceful shutdown")
     return _shutdown_event
 
 
@@ -93,16 +104,16 @@ async def graceful_shutdown() -> None:
         cleanup should be handled by the AgentService.service_lifecycle()
         context manager.
     """
-    logging.info("Beginning graceful shutdown...")
+    _logger.info("Beginning graceful shutdown...")
 
     try:
         # Application-level cleanup would go here
         # Service-specific cleanup is handled by service_lifecycle() context managers
-        logging.info("Application cleanup completed")
+        _logger.info("Application cleanup completed")
 
     except Exception as e:
-        logging.error("Error during graceful shutdown: %s", e)
+        _logger.error("Error during graceful shutdown: %s", e)
         raise
 
     finally:
-        logging.info("Graceful shutdown completed")
+        _logger.info("Graceful shutdown completed")

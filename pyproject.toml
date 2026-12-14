@@ -1,6 +1,6 @@
 [project]
 name = "strands-base-agent"
-version = "4.0.0"
+version = "4.1.1"
 license = "Apache-2.0"
 license-files = ["LICENSE*", "NOTICE*"]
 description = "General-purpose AI agent application using AWS Strands SDK"
@@ -13,7 +13,7 @@ dependencies = [
     "foundry-agent-config==1.1.0",
     "foundry-agent-core==1.4.0",
     "foundry-agent-fastapi==1.2.3",
-    "foundry-strands-agent==3.2.4",
+    "foundry-strands-agent==3.2.6",
     "mcp==1.30.0",
     "opentelemetry-api==1.45.2",
     "opentelemetry-exporter-otlp-proto-http==1.45.2",
@@ -198,4 +198,4 @@ constraint-dependencies = [
 foundry-agent-config = {url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-config/v1.1.0/foundry_agent_config-1.1.0-py3-none-any.whl"}
 foundry-agent-core = {url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-core/v1.4.0/foundry_agent_core-1.4.0-py3-none-any.whl"}
 foundry-agent-fastapi = {url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-fastapi/v1.2.3/foundry_agent_fastapi-1.2.3-py3-none-any.whl"}
-foundry-strands-agent = {url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.4/foundry_strands_agent-3.2.4-py3-none-any.whl"}
+foundry-strands-agent = {url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.6/foundry_strands_agent-3.2.6-py3-none-any.whl"}

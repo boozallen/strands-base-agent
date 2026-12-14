@@ -10,6 +10,7 @@ from unittest.mock import patch
 import pytest
 
 from strands_base_agent.application.lifecycle import (
+    _initialize_logging,
     boot_system,
     graceful_shutdown,
     setup_signal_handlers,
@@ -24,6 +25,24 @@ class TestBootSystem:
         monkeypatch.delenv("STRANDS_IGNORE_DOTENV", raising=False)
 
         boot_system()
+
+    def test_logging_defaults_to_info_so_botocore_never_logs_credentials(self, monkeypatch):
+        monkeypatch.delenv("LOG_LEVEL", raising=False)
+
+        with patch("strands_base_agent.application.lifecycle.logging.basicConfig") as basic_config:
+            _initialize_logging()
+
+        assert basic_config.call_args.kwargs["level"] == "INFO"
+
+    @pytest.mark.parametrize(("log_level", "expected"), [("DEBUG", logging.INFO), ("WARNING", logging.WARNING)])
+    def test_aws_sdk_loggers_never_go_below_info_so_credentials_never_log(self, monkeypatch, log_level, expected):
+        monkeypatch.setenv("LOG_LEVEL", log_level)
+
+        with patch("strands_base_agent.application.lifecycle.logging.basicConfig"):
+            _initialize_logging()
+
+        for name in ("botocore", "boto3", "urllib3", "s3transfer"):
+            assert logging.getLogger(name).level == expected
 
     def test_boot_system_skips_dotenv_when_ignore_set(self, monkeypatch):
         monkeypatch.setenv("STRANDS_IGNORE_DOTENV", "1")
@@ -83,6 +102,13 @@ class TestGracefulShutdown:
         assert "Graceful shutdown completed" in caplog.text
 
     @pytest.mark.asyncio
+    async def test_lifecycle_records_carry_the_application_logger_name(self, caplog):
+        with caplog.at_level(logging.INFO):
+            await graceful_shutdown()
+
+        names = {record.name for record in caplog.records}
+        assert names == {"strands_base_agent.application.lifecycle"}
+
     async def test_graceful_shutdown_logs_completion(self, caplog):
         with caplog.at_level(logging.INFO):
             await graceful_shutdown()

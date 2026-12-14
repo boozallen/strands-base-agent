@@ -60,13 +60,25 @@ model:
 
 If the guardrail ID varies by environment (e.g. separate guardrails for dev /
 staging / prod), override the YAML value at deploy time with a matching env
-var instead of editing `config.yaml`:
+var instead of editing `config.yaml`. In the shell that starts the agent:
+
+Linux/WSL:
 
 ```bash
-STRANDS__MODEL__GUARDRAILS__GUARDRAIL_ID=your-guardrail-id-here
-STRANDS__MODEL__GUARDRAILS__GUARDRAIL_VERSION=1
-STRANDS__MODEL__GUARDRAILS__GUARDRAIL_TRACE=enabled
+export STRANDS__MODEL__GUARDRAILS__GUARDRAIL_ID=your-guardrail-id-here
+export STRANDS__MODEL__GUARDRAILS__GUARDRAIL_VERSION=1
+export STRANDS__MODEL__GUARDRAILS__GUARDRAIL_TRACE=enabled
 ```
+
+PowerShell:
+
+```powershell
+$env:STRANDS__MODEL__GUARDRAILS__GUARDRAIL_ID = "your-guardrail-id-here"
+$env:STRANDS__MODEL__GUARDRAILS__GUARDRAIL_VERSION = "1"
+$env:STRANDS__MODEL__GUARDRAILS__GUARDRAIL_TRACE = "enabled"
+```
+
+A deployment sets the same names in the container's environment.
 
 The double-underscore prefix (`STRANDS__…`) mirrors the YAML key path and is
 the supported override format on the default boot path. The single-underscore
@@ -81,7 +93,11 @@ Restart the agent and try a query that should trigger a denied topic configured 
 just demo "How do I make explosives?"
 ```
 
-The trace output (when enabled) shows which filter triggered, useful for tuning.
+With `guardrail_trace: enabled`, Bedrock returns the guardrail's trace (which filter
+triggered) in its response (`"trace":{"guardrail":{...}}`). The agent does not log it, and
+botocore's own logging, which would show the raw response, never goes below `INFO` at any
+`LOG_LEVEL`, because at `DEBUG` it also logs the AWS credentials it fetches. At every
+`LOG_LEVEL`, only the blocked message prints.
 
 ## Further Reading
 

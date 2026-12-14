@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## 4.1.1 - 2026-12-14
+
+### Maintenance
+
+- CONTRIBUTING says develop needs 1 approving review
+- Dependency updates (2 pull requests)
+- Security and maintenance updates
+- correct CODEOWNERS and security policy
+- sync and archive completed changes
+
 ## [4.0.0] - 2026-11-19
 
 ### Features

@@ -767,8 +767,8 @@ provides-extras = ["test"]
 
 [[package]]
 name = "foundry-strands-agent"
-version = "3.2.4"
-source = { url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.4/foundry_strands_agent-3.2.4-py3-none-any.whl" }
+version = "3.2.6"
+source = { url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.6/foundry_strands_agent-3.2.6-py3-none-any.whl" }
 dependencies = [
     { name = "botocore" },
     { name = "cryptography" },
@@ -781,7 +781,7 @@ dependencies = [
     { name = "strands-agents-tools", extra = ["a2a-client"] },
 ]
 wheels = [
-    { url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.4/foundry_strands_agent-3.2.4-py3-none-any.whl", hash = "sha256:c42a5e03713eda0ea70d0e52a6d2dfc0e8609918cfb9146b61e34e3c3435fcc3" },
+    { url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.6/foundry_strands_agent-3.2.6-py3-none-any.whl", hash = "sha256:5b96583aa312382eecb7fc74f86474197b53fa601cd5a40af748ad3c2cbbcd74" },
 ]
 
 [package.metadata]
@@ -2294,7 +2294,7 @@ a2a-client = [
 
 [[package]]
 name = "strands-base-agent"
-version = "4.0.0"
+version = "4.1.1"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
@@ -2338,7 +2338,7 @@ requires-dist = [
     { name = "foundry-agent-config", url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-config/v1.1.0/foundry_agent_config-1.1.0-py3-none-any.whl" },
     { name = "foundry-agent-core", url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-core/v1.4.0/foundry_agent_core-1.4.0-py3-none-any.whl" },
     { name = "foundry-agent-fastapi", url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-agent-fastapi/v1.2.3/foundry_agent_fastapi-1.2.3-py3-none-any.whl" },
-    { name = "foundry-strands-agent", url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.4/foundry_strands_agent-3.2.4-py3-none-any.whl" },
+    { name = "foundry-strands-agent", url = "https://github.com/boozallen/foundry-agent-packages/releases/download/foundry-strands-agent/v3.2.6/foundry_strands_agent-3.2.6-py3-none-any.whl" },
     { name = "mcp", specifier = "==1.30.0" },
     { name = "opentelemetry-api", specifier = "==1.45.2" },
     { name = "opentelemetry-exporter-otlp-proto-http", specifier = "==1.45.2" },

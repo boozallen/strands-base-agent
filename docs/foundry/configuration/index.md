@@ -105,6 +105,8 @@ mcp_servers:
 a2a_servers:
   - name: finance-agent
     url: https://finance-agent.internal/api/
+    headers:
+      Authorization: "Bearer ${FINANCE_AGENT_KEY}"
   - name: search-agent
     url: https://search-agent.internal/api/
 ```

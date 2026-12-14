@@ -56,7 +56,7 @@ STRANDS__TOOLS_MODULES=myapp.tools.search,myapp.tools.weather
 |----------|---------|-------------|
 | `HOST` | `0.0.0.0` | Server bind address |
 | `PORT` | `8000` | Server port. Under docker compose, this is the host port only, and the container always listens on 8000 |
-| `LOG_LEVEL` | `DEBUG` | Application log level (read directly, not via the config loader) |
+| `LOG_LEVEL` | `INFO` | Application log level (read directly, not via the config loader). The AWS SDK's loggers (`botocore`, `boto3`, `urllib3`, `s3transfer`) never go below `INFO`, so `DEBUG` does not log the credentials botocore fetches |
 
 ## Authentication
 
@@ -186,7 +186,14 @@ mcp_servers:
 a2a_servers:
   - name: finance-agent
     url: https://finance-agent.internal/api/
+    headers:
+      Authorization: "Bearer ${FINANCE_AGENT_KEY}"
 ```
+
+An `a2a_servers` entry's `headers` go to that peer only, on agent-card discovery and on every
+`message/send`. A peer built from this starter needs its `STRANDS_API_KEY` as the bearer token.
+A credential needs `https`; a peer on plain `http`, such as one on `localhost`, also needs
+`allow_insecure_credentialed_endpoints: true`, or the config fails to load.
 
 See the [MCP servers guide](../guides/mcp-servers.md) for details.
 
