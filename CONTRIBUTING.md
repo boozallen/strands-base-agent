@@ -152,10 +152,9 @@ The `develop` branch is protected with the following requirements:
 
 - **1 approving review** required before merge
 - **Stale reviews dismissed** — new pushes invalidate previous approvals
-- **Code Owners review required** — files covered by `.github/CODEOWNERS` must
-  be approved by designated owners
+- **Code Owners review and bypass permissions** — follow the upstream
+  repository's branch protection settings
 - **Push access restricted** to maintainers only
-- **No bypass** — these rules apply to everyone, including administrators
 
 These settings enforce a maintainer-controlled merge model: contributors submit
 pull requests, but only designated maintainers with the appropriate role can

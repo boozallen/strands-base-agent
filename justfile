@@ -16,7 +16,7 @@ sync:
 # Set up the local development environment (dependencies + pre-commit hooks)
 setup: sync
     uv tool install pre-commit --with pre-commit-uv
-    uv run pre-commit install
+    -uv run pre-commit install
     @echo "Development environment ready"
 
 # Add a package to the project

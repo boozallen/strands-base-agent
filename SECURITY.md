@@ -2,12 +2,10 @@
 
 ## Supported Versions
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 2.0.x   | Yes                |
-| 1.0.x   | Yes                |
-| 0.3.x   | Yes                |
-| < 0.3   | No                 |
+| Version | Supported |
+|---------|-----------|
+| Latest minor release | Yes |
+| Earlier minor releases | No |
 
 Only the latest minor release receives security updates. We recommend always running the most recent version.
 
