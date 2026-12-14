@@ -7,65 +7,62 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [4.1.1] - 2026-12-14
+## 4.1.1 - 2026-12-14
 
-### Security
+### Fixes
 
-- The AWS SDK loggers (`botocore`, `boto3`, `urllib3`, `s3transfer`) stay at `INFO` or above at any `LOG_LEVEL`, so AWS credentials no longer show up in the logs.
-- `LOG_LEVEL` now defaults to `INFO` instead of `DEBUG`.
+- keep the AWS SDK loggers (`botocore`, `boto3`, `urllib3`, `s3transfer`) at `INFO` or above at any `LOG_LEVEL`, so AWS credentials no longer show up in the logs
+- default `LOG_LEVEL` to `INFO` instead of `DEBUG`
+- send `a2a_servers` headers to the peer agent (`foundry-strands-agent` 3.2.6); before, the peer got no headers and answered 401
+- show the application's logger name on shutdown and signal log lines
+- let `just setup` finish when the pre-commit hook can't be installed
 
-### Fixed
+### Maintenance
 
-- `a2a_servers` headers now reach the peer agent (`foundry-strands-agent` 3.2.6). Before, the peer got no headers and answered 401.
-- Shutdown and signal log lines now show the application's logger name, `strands_base_agent.application.lifecycle`.
-- `just setup` no longer fails when the pre-commit hook can't be installed.
-
-### Documentation
-
-- The environment-variables guide gives the new `LOG_LEVEL` default, and the configuration guides show an `a2a_servers` entry with `headers`.
-- The guardrails guide sets its override variables in Linux/WSL and PowerShell, and says where Bedrock returns the guardrail trace.
-- `SECURITY.md` says only the latest minor release is supported, and `CONTRIBUTING.md` says Code Owners review and bypass permissions follow this repository's branch protection settings.
+- document the new `LOG_LEVEL` default and an `a2a_servers` entry with `headers`
+- set the guardrails override variables in Linux/WSL and PowerShell, and say where Bedrock returns the guardrail trace
+- say in `SECURITY.md` that only the latest minor release is supported
+- say in `CONTRIBUTING.md` that Code Owners review and bypass permissions follow this repository's branch protection settings
 
 ## [4.0.0] - 2026-11-19
 
-### Breaking
+### Breaking Changes
 
-- All HTTP routes now need a bearer token that matches `STRANDS_API_KEY`. The agent refuses requests when the variable is unset.
-- With `config.yaml` present, the `STRANDS_AGENT_NAME`, `STRANDS_AGENT_DESCRIPTION`, `STRANDS_AGENT_VERSION` and `STRANDS_AGENT_PORT` variables no longer override it. Use the double-underscore `STRANDS__AGENT_*` names instead.
-- `STRANDS_TLS_MODE=platform` is no longer accepted. Use `STRANDS_TLS_MODE=off` instead.
-- The server fails at startup if the agent factory has no `create_agent_builder()` method.
-- `STRANDS_A2A_MAX_CONTEXTS` accepts only a whole number from 1 to 10000. Any other value stops the server at startup.
-- A2A answers now use A2A-compliant streaming. A client that read only the first text part of the answer now gets just the first chunk; join the text of every part instead.
-- The A2A endpoint no longer returns the `mcp_session_stale` and `mcp_reconnect_failed` errors. Every A2A server error now returns HTTP 500 with `internal_error`.
+- require a bearer token that matches `STRANDS_API_KEY` on all HTTP routes; the agent refuses requests when the variable is unset
+- stop `STRANDS_AGENT_NAME`, `STRANDS_AGENT_DESCRIPTION`, `STRANDS_AGENT_VERSION` and `STRANDS_AGENT_PORT` from overriding `config.yaml`; use the double-underscore `STRANDS__AGENT_*` names instead
+- rename `STRANDS_TLS_MODE` value `platform` to `off`; `platform` is no longer accepted
+- fail at startup if the agent factory has no `create_agent_builder()` method
+- accept only a whole number from 1 to 10000 for `STRANDS_A2A_MAX_CONTEXTS`; any other value stops the server at startup
+- turn on A2A-compliant streaming in the A2A server; a client that read only the first text part of an answer now gets just the first chunk, so join the text of every part
+- drop the `mcp_session_stale` and `mcp_reconnect_failed` A2A errors; every A2A server error now returns HTTP 500 with `internal_error`
 
-### Security
+### Features
 
-- Each A2A conversation now gets its own agent, so one caller can no longer see another caller's messages.
-- The memory tool can no longer pick its own knowledge base or AWS region.
-- Chat history logs mask the `session_id` and cap its length.
-- Security updates for pyasn1, OpenTelemetry, soupsieve, pyjwt, urllib3, virtualenv, filelock and pydantic-settings.
+- add optional mTLS support for native TLS mode
+- add circuit breaker to MCP reconnection
+- say on the agent card that A2A calls need the API key
+- add OpenAPI spec for query endpoints in `docs/openapi.yml`
 
-### Fixed
+### Fixes
 
-- Values in `config.yaml` such as `max_query_length` now take effect. Before, the chat history ignored them.
-- The `agent_*` settings in `config.yaml` now apply to the agent card and to the port the server listens on.
-- The A2A executor no longer crashes on its first request.
-- Docker Compose fixes. `PORT` now sets only the host port, and the container can use the host AWS login on WSL and Windows.
-- Several guides were corrected to match the code.
+- isolate A2A conversations with a per-context agent, so one caller can no longer see another caller's messages
+- stop the memory tool from picking its own knowledge base or AWS region
+- mask and bound session_id in chat history logs
+- apply `config.yaml` values such as `max_query_length` to chat history, which ignored them
+- apply the `agent_*` settings in `config.yaml` to the agent card and the port the server listens on
+- stop the A2A executor crashing on its first request
+- pin compose container port so `PORT` sets the host port only
+- let the Compose container use the host AWS login on WSL and Windows
+- disable session-list endpoint by default
+- make chat session delete opt-in and fix existence check
+- security updates for pyasn1, OpenTelemetry, soupsieve, pyjwt, urllib3, virtualenv, filelock and pydantic-settings
 
-### Added
+### Maintenance
 
-- Optional mTLS for native TLS mode.
-- A circuit breaker on MCP reconnection.
-- The agent card now says that A2A calls need the API key.
-- A new OpenAPI spec for the query endpoints is in `docs/openapi.yml`.
-
-### Changed
-
-- The default model is now Claude Haiku 5.5, and `config.yaml` no longer sets `temperature`.
-- The session-list endpoint is off by default, and deleting a chat session is opt-in.
-- The container image runs Python 3.15, on the latest Chainguard base image.
-- The README tells adopters to pin a release tag when they fork.
+- default to Claude Haiku 5.5, and stop setting `temperature` in `config.yaml`
+- upgrade to Python 3.15 (Chainguard base image bump)
+- tell adopters to pin a release tag when forking
+- fix guides that don't match the code
 
 ## [1.0.1] - 2026-06-30
 
