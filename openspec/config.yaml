@@ -29,11 +29,11 @@ context: |
   - `tools/` — domain-specific tool functions
   - `api/routes/` — domain-specific HTTP endpoints
 
-  **Specs in this directory:**
-  - `openspec/specs/` — capability specs. Read these to understand what
-    exists before proposing changes.
-  - `openspec/changes/` — active proposals (if any) and `archive/` of
-    completed ones.
+  **Optional spec-driven workflow:**
+  - `openspec/specs/` — capability specs, if present. Read existing specs
+    before proposing changes.
+  - `openspec/changes/` — proposals created through the OpenSpec workflow;
+    completed changes can be archived beneath it.
 
   **Hard constraints**:
   - Do NOT re-implement infrastructure that lives in `foundry-agent-*`

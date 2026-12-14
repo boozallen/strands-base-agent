@@ -47,10 +47,10 @@ small or exploratory changes.
 
 For larger changes where you want a written proposal before code lands.
 
-- `openspec/` holds only `config.yaml` in this copy. The `openspec` CLI
-  (or matching slash commands in your coding agent) creates
-  `openspec/changes/` for new proposals and `openspec/specs/` for
-  capability specs as you use it.
+- Use `openspec/specs/` for capability specs. If specs exist, read them
+  before proposing changes.
+- Use `openspec/changes/` for new proposals. The `openspec` CLI
+  (or matching slash commands in your coding agent) drives the workflow.
 - See `openspec/config.yaml` for project orientation passed to coding agents.
 
 ## Architecture Overview
